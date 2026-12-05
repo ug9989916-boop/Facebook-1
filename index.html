@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ps" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>facebook</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;background:#f2f3f7;color:#151515;font-family:Tahoma,Arial,sans-serif}button,input,textarea{font:inherit}button{cursor:pointer}
+header{height:104px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 5%;direction:ltr;box-shadow:0 2px 7px #0001}
+.logo{font:bold clamp(34px,8vw,54px) Arial;color:#0866ff;letter-spacing:-2px}.head-actions{display:flex;gap:10px}.circle{width:58px;height:58px;border:0;border-radius:50%;background:#f0f1f5;font-size:31px}
+nav{height:76px;background:#fff;display:flex;direction:ltr;justify-content:space-around;border-bottom:1px solid #ddd}
+nav button{width:20%;border:0;background:#fff;color:#666;font-size:34px}nav .active{color:#0866ff;border-bottom:6px solid #0866ff}
+main{max-width:700px;margin:auto;padding:0 12px 35px}
+.auth{background:white;border-radius:0 0 28px 28px;padding:0 6% 40px;min-height:730px}
+.auth form{display:flex;flex-direction:column;gap:24px}
+.auth input{height:78px;width:100%;border:2px solid #d4d4d4;border-radius:22px;padding:0 22px;text-align:right;font-size:22px;background:white}
+.primary,.green{height:82px;border:0;border-radius:21px;color:#fff;font-size:29px;font-weight:bold;background:#0866ff}
+.divider{height:125px;display:grid;place-items:center;color:#888;font-size:31px}
+.register input{height:76px}.green{height:78px;background:#2eaf35;font-size:24px;align-self:center;padding:0 28px}
+.message{font-size:17px;line-height:1.9;color:#a45f5f;margin:30px 8px 0;overflow-wrap:anywhere}
+.hidden{display:none!important}
+.card{background:#fff;border-radius:18px;padding:17px;margin:16px 0;box-shadow:0 2px 8px #0000000a}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.welcome{padding:18px 3px}.welcome h2,.welcome p{margin:0 0 6px}.welcome p{color:#777}
+.lightbtn{border:0;border-radius:12px;background:#e8efff;color:#075be0;padding:10px 16px}
+textarea{width:100%;border:1px solid #ddd;border-radius:13px;padding:13px;resize:vertical;font-size:17px}
+.upload{display:inline-block;background:#eaf7ee;color:#218746;padding:11px;border-radius:11px;cursor:pointer}.upload input{display:none}
+.smallblue{background:#0866ff;color:white;border:0;border-radius:11px;padding:11px 20px}
+.post{background:#fff;border-radius:17px;padding:16px;margin:13px 0}.author{display:flex;gap:10px;align-items:center;margin-bottom:10px}.avatar{width:43px;height:43px;border-radius:50%;background:#e9efff;display:grid;place-items:center}.author small{display:block;color:#888}
+.posttext{white-space:pre-wrap;line-height:1.8;overflow-wrap:anywhere}.media{width:100%;max-height:500px;object-fit:contain;background:#111;border-radius:12px;margin-top:10px}
+.stats{display:flex;justify-content:space-between;color:#777;font-size:13px;border-bottom:1px solid #eee;padding:12px 0}.actions{display:flex;gap:6px;padding-top:10px}.actions button{flex:1;border:0;border-radius:10px;background:#f2f3f5;padding:10px 3px;font-size:14px}.actions .liked{color:#0866ff;background:#eaf1ff}
+.comment{background:#f1f2f4;padding:9px 12px;border-radius:12px;margin:7px 0}.commentform{display:flex;gap:7px;margin-top:10px}.commentform input{min-width:0;flex:1;border:1px solid #ddd;border-radius:20px;padding:9px}.commentform button{border:0;background:#0866ff;color:white;border-radius:18px;padding:8px 14px}
+.empty{text-align:center;color:#777;padding:25px}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#222;color:white;padding:12px 18px;border-radius:12px;max-width:90%;text-align:center;display:none;z-index:10}.toast.show{display:block}
+.searchbox input{width:100%;height:48px;border:1px solid #ddd;border-radius:12px;padding:10px}
+@media(max-width:600px){header{height:95px}.circle{width:52px;height:52px}nav{height:68px}nav button{font-size:29px}main{padding:0 10px 25px}.auth{min-height:690px}.auth input{height:72px;font-size:20px}.primary{height:76px;font-size:26px}.divider{height:112px}.register input{height:68px}.green{height:70px;font-size:21px}.message{font-size:15px}.actions button{font-size:12px}}
+</style>
+</head>
+<body>
+<header><div class="logo">facebook</div><div class="head-actions"><button class="circle" id="quickAdd">＋</button><button class="circle" id="searchOpen">⌕</button><button class="circle" id="messageBtn">➤</button></div></header>
+<nav><button>☰</button><button>♧</button><button>▣</button><button>♧</button><button class="active">⌂</button></nav>
+<main>
+<section id="auth" class="auth">
+<form id="loginForm">
+<input id="loginUser" placeholder="کارن نوم (په انګلیسي)" autocomplete="username" required>
+<input id="loginPass" type="password" placeholder="پاسورډ" autocomplete="current-password" required>
+<button class="primary">ننوتل</button>
+</form>
+<div class="divider">یا</div>
+<form id="registerForm" class="register">
+<input id="regUser" placeholder="کارن نوم (لکه: usman123)" autocomplete="username" required>
+<input id="regPass" type="password" placeholder="پاسورډ (لږ تر لږه ۸ توري)" minlength="8" required>
+<button class="green">نوی حساب جوړ کړئ</button>
+</form>
+<p id="authMessage" class="message">د نوي حساب جوړولو لپاره انګلیسي Username او لږ تر لږه ۸ توري پاسورډ ولیکئ.</p>
+</section>
+<section id="social" class="hidden">
+<div class="row welcome"><div><h2 id="welcomeName">سلام!</h2><p>ستاسو د ملګرو تازه پوسټونه</p></div><button class="lightbtn" id="logout">وتل</button></div>
+<form id="postForm" class="card"><h3>څه فکر کوئ؟</h3><textarea id="postText" rows="3" placeholder="خپل پوسټ ولیکئ..."></textarea><div class="row" style="margin-top:12px"><label class="upload">📷 / 🎥 انځور یا ویډیو<input id="postFile" type="file" accept="image/*,video/*"></label><span id="fileName"></span><button class="smallblue">پوسټ کړئ</button></div></form>
+<div class="row"><h2>News Feed</h2><button id="refresh" class="lightbtn">تازه کول ↻</button></div><div id="feed"><p class="empty">پوسټونه لوډ کېږي...</p></div>
+</section>
+<section id="searchPanel" class="card searchbox hidden"><div class="row"><b>کاروونکي ولټوئ</b><button class="lightbtn" id="searchClose">✕</button></div><input id="searchInput" placeholder="د نوم یا کارن نوم له مخې لټون"><div id="searchResults"></div></section>
+</main><div id="toast" class="toast"></div>
+<script>
+const API="https://scal-fcbook.onrender.com";
+const el=id=>document.getElementById(id);let token=localStorage.getItem("social_token")||"",me=null;
+function notify(t){let x=el("toast");x.textContent=t;x.classList.add("show");setTimeout(()=>x.classList.remove("show"),4000)}
+function authHeaders(json=true){let h={};if(token)h.Authorization="Bearer "+token;if(json)h["Content-Type"]="application/json";return h}
+async function call(path,options={}){let r;try{r=await fetch(API+path,options)}catch(e){throw Error("سرور ته اتصال ونه شو. انټرنېټ وګورئ او پاڼه بیا خلاصه کړئ. "+e.message)}let raw=await r.text(),data={};try{data=raw?JSON.parse(raw):{}}catch{data={detail:raw}}if(!r.ok)throw Error(data.detail||("HTTP "+r.status));return data}
+function showLogin(){el("auth").classList.remove("hidden");el("social").classList.add("hidden")}
+function showSocial(){el("auth").classList.add("hidden");el("social").classList.remove("hidden")}
+function validUsername(u){return /^[A-Za-z0-9_.]{3,40}$/.test(u)}
+el("registerForm").addEventListener("submit",async e=>{e.preventDefault();let username=el("regUser").value.trim(),password=el("regPass").value;if(!validUsername(username)){el("authMessage").textContent="Username باید ۳ تر ۴۰ توري وي او یوازې انګلیسي توري، شمېرې، نقطه یا _ ولري. بېلګه: usman123";return}if(password.length<8){el("authMessage").textContent="پاسورډ باید لږ تر لږه ۸ توري ولري.";return}try{await call("/auth/register",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({username,email:username.toLowerCase()+"@example.com",password,full_name:username})});el("loginUser").value=username;el("loginPass").value=password;el("authMessage").textContent="حساب جوړ شو. اوس د ننوتلو تڼۍ کېکاږئ.";notify("حساب جوړ شو")}catch(err){el("authMessage").textContent="حساب جوړ نه شو: "+err.message;notify(err.message)}});
+el("loginForm").addEventListener("submit",async e=>{e.preventDefault();let username=el("loginUser").value.trim(),password=el("loginPass").value;let body=new URLSearchParams();body.set("username",username);body.set("password",password);try{let d=await call("/auth/login",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body});token=d.access_token;localStorage.setItem("social_token",token);await loadProfile();notify("ننوتل بریالي شول")}catch(err){el("authMessage").textContent="ننوتل بریالي نه شول: "+err.message;notify(err.message)}});
+async function loadProfile(){me=await call("/users/me",{headers:authHeaders(false)});el("welcomeName").textContent="سلام، "+(me.full_name||me.username);showSocial();await loadFeed()}
+el("logout").onclick=()=>{token="";me=null;localStorage.removeItem("social_token");showLogin()};
+el("postFile").onchange=()=>el("fileName").textContent=el("postFile").files[0]?.name||"";
+el("postForm").addEventListener("submit",async e=>{e.preventDefault();let fd=new FormData(),text=el("postText").value.trim(),file=el("postFile").files[0];if(!text&&!file)return notify("متن یا تصویر/ویډیو ورزیاته کړئ");fd.append("text",text);if(file)fd.append("file",file);try{await call("/posts",{method:"POST",headers:authHeaders(false),body:fd});el("postText").value="";el("postFile").value="";el("fileName").textContent="";await loadFeed();notify("پوسټ خپور شو")}catch(err){notify(err.message)}});
+function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+async function loadFeed(){el("feed").innerHTML='<p class="empty">پوسټونه لوډ کېږي...</p>';try{let posts=await call("/posts?skip=0&limit=50",{headers:authHeaders(false)});if(!posts.length){el("feed").innerHTML='<p class="empty">تر اوسه پوسټ نشته.</p>';return}el("feed").innerHTML=posts.map(p=>`<article class="post" data-id="${p.id}"><div class="author"><div class="avatar">👤</div><div><b>${esc(p.full_name||p.username)}</b><small>@${esc(p.username)}</small></div></div>${p.text?`<div class="posttext">${esc(p.text)}</div>`:""}${p.media_url?(p.media_type==="video"?`<video class="media" controls src="${API+p.media_url}"></video>`:`<img class="media" src="${API+p.media_url}">`):""}<div class="stats"><span>👍 ${p.likes_count} لایک</span><span>${p.comments_count} کمنټ · ${p.shares_count} شریکول</span></div><div class="actions"><button data-do="like" class="${p.liked_by_me?"liked":""}">${p.liked_by_me?"👍 لایک شوی":"👍 لایک"}</button><button data-do="comments">💬 کمنټ</button><button data-do="share">↗ شریکول</button>${me&&me.id===p.user_id?'<button data-do="delete">🗑 حذف</button>':""}</div><div id="c-${p.id}" class="hidden"></div></article>`).join("")}catch(err){el("feed").innerHTML='<p class="empty">پوسټونه نه لوډ کېږي: '+esc(err.message)+'</p>'}}
+el("feed").addEventListener("click",async e=>{let b=e.target.closest("[data-do]");if(!b)return;let card=b.closest("[data-id]"),id=card.dataset.id,action=b.dataset.do;try{if(action==="like"){await call(`/posts/${id}/like`,{method:b.classList.contains("liked")?"DELETE":"POST",headers:authHeaders(false)});await loadFeed()}else if(action==="share"){let d=await call(`/posts/${id}/share`,{method:"POST",headers:authHeaders(false)});if(navigator.share)await navigator.share({url:location.href.split("#")[0]+"#post-"+id});else notify("پوسټ شریک شو")}else if(action==="delete"){if(confirm("پوسټ حذف کړئ؟")){await call(`/posts/${id}`,{method:"DELETE",headers:authHeaders(false)});await loadFeed()}}else if(action==="comments"){let box=el("c-"+id);if(box.classList.contains("hidden")){let cs=await call(`/posts/${id}/comments`);box.innerHTML=cs.map(c=>`<div class="comment"><b>${esc(c.username)}:</b> ${esc(c.text)}</div>`).join("")+`<form class="commentform"><input name="text" placeholder="کمنټ ولیکئ..." required><button>لېږل</button></form>`;box.classList.remove("hidden") }else box.classList.add("hidden")}}catch(err){notify(err.message)}});
+el("feed").addEventListener("submit",async e=>{if(!e.target.matches(".commentform"))return;e.preventDefault();let id=e.target.closest("[data-id]").dataset.id,text=new FormData(e.target).get("text");try{await call(`/posts/${id}/comments`,{method:"POST",headers:authHeaders(),body:JSON.stringify({text})});await loadFeed()}catch(err){notify(err.message)}});
+el("refresh").onclick=loadFeed;el("quickAdd").onclick=()=>{if(!token)return notify("لومړی ننوتل وکړئ");el("postText").focus();el("postForm").scrollIntoView({behavior:"smooth"})};
+el("searchOpen").onclick=()=>el("searchPanel").classList.toggle("hidden");el("searchClose").onclick=()=>el("searchPanel").classList.add("hidden");el("messageBtn").onclick=()=>notify("د پیغامونو برخه لا نه ده فعاله");
+let searchTimer;el("searchInput").oninput=()=>{clearTimeout(searchTimer);searchTimer=setTimeout(async()=>{let q=el("searchInput").value.trim();if(!q)return;try{let users=await call("/users?q="+encodeURIComponent(q));el("searchResults").innerHTML=users.map(u=>`<div class="row" style="padding:10px;border-bottom:1px solid #eee"><span>${esc(u.full_name||u.username)} (@${esc(u.username)})</span><button class="lightbtn" data-follow="${u.id}">Follow</button></div>`).join("")||"کارن پیدا نه شو"}catch(err){notify(err.message)}},400)};
+el("searchResults").onclick=async e=>{let b=e.target.closest("[data-follow]");if(!b)return;try{await call(`/users/${b.dataset.follow}/follow`,{method:"POST",headers:authHeaders(false)});b.textContent="Follow شو";b.disabled=true}catch(err){notify(err.message)}};
+(async()=>{if(!token){showLogin();return}try{await loadProfile()}catch{token="";localStorage.removeItem("social_token");showLogin()}})();
+</script></body></html>
